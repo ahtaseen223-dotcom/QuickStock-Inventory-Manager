@@ -1,0 +1,29 @@
+name: .NET Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore QuickStock.sln
+
+      - name: Build solution
+        run: dotnet build QuickStock.sln --configuration Release --no-restore
+
+      - name: Run xUnit tests
+        run: dotnet test tests/QuickStock.Tests/QuickStock.Tests.csproj --configuration Release --no-build --verbosity normal

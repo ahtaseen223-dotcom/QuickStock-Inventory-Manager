@@ -1,0 +1,22 @@
+## Visual Studio & .NET
+.vs/
+bin/
+obj/
+out/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+
+## Local runtime data & secrets
+appsettings.Development.json
+local_inventory.json
+
+## OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
